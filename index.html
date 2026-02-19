@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of Chaos 🇮🇳 — Anarth Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=VT323&family=Protest+Riot&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --green: #00ff88;
+            --pink: #ff2d78;
+            --yellow: #ffe600;
+            --cyan: #00eeff;
+            --orange: #ff6b00;
+            --purple: #bf00ff;
+            --bg: #060612;
+            --bg2: #0d0d1f;
+            --card: #0f0f22;
+            --border: #1a1a3a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: #eee;
+            font-family: 'VT323', monospace;
+            overflow-x: hidden;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0, 0, 0, 0.07) 3px, rgba(0, 0, 0, 0.07) 4px);
+            pointer-events: none;
+            z-index: 9000;
+        }
+
+        /* TICKER */
+        .ticker-wrap {
+            background: var(--pink);
+            padding: 8px 0;
+            overflow: hidden;
+            position: sticky;
+            top: 0;
+            z-index: 500;
+            border-bottom: 2px solid var(--yellow);
+        }
+
+        .ticker-tag {
+            position: absolute;
+            background: var(--yellow);
+            color: #000;
+            font-family: 'Bebas Neue', sans-serif;
+            padding: 0 16px;
+            height: 100%;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        .ticker-inner {
+            display: flex;
+            animation: tick 40s linear infinite;
+            padding-left: 120px;
+            white-space: nowrap;
+            font-size: 1.05rem;
+            gap: 60px;
+        }
+
+        .ticker-inner span {
+            flex-shrink: 0;
+        }
+
+        @keyframes tick {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(180deg, #000 0%, var(--bg) 100%);
+            border-bottom: 2px solid var(--green);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(0, 255, 136, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .spinning-logo {
+            font-size: 3.5rem;
+            animation: spinY 5s linear infinite;
+            display: block;
+            filter: drop-shadow(0 0 15px var(--green));
+        }
+
+        @keyframes spinY {
+            0% {
+                transform: rotateY(0deg)
+            }
+
+            100% {
+                transform: rotateY(360deg)
+            }
+        }
+
+        .logo-text h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 5px;
+            background: linear-gradient(90deg, var(--green), var(--cyan), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .logo-text .sub {
+            font-size: 0.85rem;
+            color: #444;
+            letter-spacing: 3px;
+            margin-top: 3px;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .tagline-rotate {
+            font-size: 1.1rem;
+            color: var(--yellow);
+            letter-spacing: 2px;
+            min-height: 1.5rem;
+            text-shadow: 0 0 10px var(--yellow);
+            transition: opacity 0.3s;
+        }
+
+        .live-badge {
+            display: inline-block;
+            background: var(--pink);
+            color: white;
+            font-family: 'Bebas Neue', sans-serif;
+            padding: 3px 12px;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            margin-top: 6px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.5
+            }
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(0, 255, 136, 0.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(255, 45, 120, 0.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(0, 238, 255, 0.05) 0%, transparent 50%);
+            overflow: hidden;
+        }
+
+        .float-bg {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.08;
+            animation: floatDrift linear infinite;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes floatDrift {
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(-10vh) rotate(720deg);
+            }
+        }
+
+        .hero-eye {
+            font-size: 0.9rem;
+            color: var(--green);
+            letter-spacing: 8px;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 12px var(--green);
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3.5rem, 11vw, 9rem);
+            line-height: 0.9;
+            letter-spacing: 6px;
+            background: linear-gradient(135deg, #fff 0%, var(--cyan) 40%, var(--pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glitch 6s infinite;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes glitch {
+
+            0%,
+            88%,
+            100% {
+                transform: translate(0);
+                filter: none
+            }
+
+            90% {
+                transform: translate(-5px, 3px);
+                filter: hue-rotate(90deg)
+            }
+
+            93% {
+                transform: translate(5px, -3px);
+                filter: hue-rotate(-90deg)
+            }
+
+            96% {
+                transform: translate(0);
+                filter: none
+            }
+        }
+
+        .hero-hindi {
+            font-size: 2rem;
+            color: var(--yellow);
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px var(--yellow);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: #555;
+            margin: 0.5rem 0 2.5rem;
+            max-width: 550px;
+            line-height: 1.6;
+            letter-spacing: 1px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .btn-main {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            border: none;
+            padding: 1rem 2.5rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .btn-pink {
+            background: var(--pink);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(255, 45, 120, 0.4);
+        }
+
+        .btn-yellow {
+            background: var(--yellow);
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 230, 0, 0.4);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        .hero-disclaimer {
+            font-size: 0.85rem;
+            color: #333;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+        }
+
+        /* CHAOS METER */
+        .meter-section {
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .meter-label {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            color: var(--green);
+            letter-spacing: 5px;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 0 8px var(--green);
+        }
+
+        .meter-track {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #111;
+            border: 1px solid var(--border);
+            height: 36px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--green), var(--yellow), var(--orange), var(--pink));
+            transition: width 0.4s ease;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+        }
+
+        .meter-status {
+            font-size: 1.2rem;
+            color: var(--pink);
+            margin-top: 0.5rem;
+            letter-spacing: 3px;
+            min-height: 1.5rem;
+        }
+
+        /* STATS */
+        .stats-strip {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1.5rem 2rem;
+            background: #000;
+            border-bottom: 2px solid var(--yellow);
+        }
+
+        .stat {
+            text-align: center;
+            padding: 0.5rem 1rem;
+        }
+
+        .stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--yellow), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #444;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        /* MAIN LAYOUT */
+        .main-wrap {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 3rem;
+        }
+
+        .sec-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 5px;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .sec-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--green);
+            box-shadow: 0 0 8px var(--green);
+        }
+
+        /* POV CARDS */
+        .pov-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .pov-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pov-card:hover {
+            border-color: var(--pink);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(255, 45, 120, 0.2);
+        }
+
+        .pov-header {
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            padding: 0.5rem 1rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+        }
+
+        .pov-img {
+            width: 100%;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background: #0a0a1a;
+            position: relative;
+        }
+
+        .pov-body {
+            padding: 1rem;
+        }
+
+        .pov-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            color: var(--yellow);
+            margin-bottom: 0.4rem;
+        }
+
+        .pov-desc {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.5;
+            letter-spacing: 1px;
+        }
+
+        .pov-tags {
+            margin-top: 0.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .pov-tag {
+            background: #111;
+            border: 1px solid #222;
+            color: var(--cyan);
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            letter-spacing: 1px;
+        }
+
+        /* TAX CARDS */
+        .tax-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .tax-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--green);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tax-card:hover {
+            background: #141428;
+            transform: scale(1.03);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+        }
+
+        .tax-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .tax-stat {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--green), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .tax-label {
+            font-size: 0.85rem;
+            color: #555;
+            letter-spacing: 2px;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        .tax-meme {
+            font-size: 0.8rem;
+            color: var(--pink);
+            margin-top: 6px;
+        }
+
+        /* JUGAAD LIST */
+        .jugaad-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .jugaad-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--yellow);
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .jugaad-item:hover {
+            border-left-color: var(--pink);
+            background: #111128;
+            transform: translateX(5px);
+        }
+
+        .jugaad-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--yellow);
+            opacity: 0.4;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .jugaad-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.3rem;
+        }
+
+        .jugaad-desc {
+            font-size: 0.9rem;
+            color: #555;
+            letter-spacing: 1px;
+            line-height: 1.5;
+        }
+
+        .jugaad-badge {
+            margin-left: auto;
+            background: #1a1a0a;
+            border: 1px solid var(--yellow);
+            color: var(--yellow);
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            letter-spacing: 2px;
+            flex-shrink: 0;
+            align-self: center;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .gif-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .gif-panel-title {
+            background: #000;
+            border-bottom: 1px solid var(--border);
+            padding: 0.6rem 1rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            color: var(--cyan);
+        }
+
+        .gif-frame {
+            width: 100%;
+            height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 4rem;
+            background: #0a0a15;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .gif-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+            font-size: 1rem;
+            color: var(--green);
+            letter-spacing: 3px;
+            font-family: 'Bebas Neue', sans-serif;
+        }
+
+        .gif-frame:hover .gif-overlay {
+            opacity: 1;
+        }
+
+        .gif-caption {
+            padding: 0.8rem 1rem;
+            font-size: 0.9rem;
+            color: #555;
+            letter-spacing: 1px;
+            border-top: 1px solid var(--border);
+            line-height: 1.5;
+        }
+
+        .gif-caption span {
+            color: var(--yellow);
+        }
+
+        .incident-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+        }
+
+        .incident-head {
+            background: #000;
+            border-bottom: 1px solid var(--border);
+            padding: 0.6rem 1rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            color: var(--pink);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .incident-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--pink);
+            border-radius: 50%;
+            animation: blink 0.8s infinite;
+            box-shadow: 0 0 6px var(--pink);
+        }
+
+        .incident-list {
+            list-style: none;
+        }
+
+        .incident-list li {
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+            display: flex;
+            gap: 8px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .inc-time {
+            color: var(--pink);
+            flex-shrink: 0;
+            font-size: 0.8rem;
+        }
+
+        .clock-box {
+            background: #000;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .clock-sub-label {
+            font-size: 0.8rem;
+            color: #333;
+            letter-spacing: 3px;
+            margin-bottom: 0.3rem;
+        }
+
+        .clock-big {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--green);
+            text-shadow: 0 0 15px var(--green);
+            letter-spacing: 4px;
+        }
+
+        .clock-note {
+            font-size: 0.75rem;
+            color: #2a2a2a;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        /* QUIZ SECTION */
+        .quiz-section {
+            background: var(--bg2);
+            border-top: 2px solid var(--border);
+            border-bottom: 2px solid var(--border);
+            padding: 4rem 2rem;
+        }
+
+        .quiz-inner {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 5px;
+            text-align: center;
+            background: linear-gradient(90deg, var(--yellow), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-sub {
+            text-align: center;
+            color: #444;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 2.5rem;
+        }
+
+        .quiz-q {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-q-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            color: var(--cyan);
+            margin-bottom: 1rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .quiz-opt {
+            background: #0a0a18;
+            border: 1px solid var(--border);
+            padding: 0.8rem 1rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-align: left;
+            color: #eee;
+            font-family: 'VT323', monospace;
+        }
+
+        .quiz-opt:hover {
+            border-color: var(--yellow);
+            color: var(--yellow);
+        }
+
+        .quiz-opt.correct {
+            border-color: var(--green);
+            color: var(--green);
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        .quiz-opt.wrong {
+            border-color: var(--pink);
+            color: var(--pink);
+            background: rgba(255, 45, 120, 0.05);
+        }
+
+        .quiz-result {
+            font-size: 1rem;
+            margin-top: 0.8rem;
+            min-height: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        /* FORM */
+        .form-section {
+            background: var(--bg);
+            padding: 5rem 2rem;
+            border-top: 2px solid var(--border);
+        }
+
+        .form-inner {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            letter-spacing: 6px;
+            background: linear-gradient(90deg, var(--green), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-sub {
+            text-align: center;
+            color: #333;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: var(--green);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background: #0a0a18;
+            border: 1px solid var(--border);
+            color: #eee;
+            padding: 12px 16px;
+            font-family: 'VT323', monospace;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+            letter-spacing: 1px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 8px rgba(0, 255, 136, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        input[type=range] {
+            flex: 1;
+            accent-color: var(--pink);
+        }
+
+        .slider-val {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--pink);
+            text-shadow: 0 0 10px var(--pink);
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--green), var(--cyan));
+            color: #000;
+            border: none;
+            padding: 1.2rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+            margin-top: 1rem;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.5);
+        }
+
+        /* RICKROLL SECTION */
+        .rr-section {
+            background: #000;
+            border-top: 3px solid var(--pink);
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rr-section::before {
+            content: 'DO NOT PRESS';
+            position: absolute;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 10rem;
+            color: rgba(255, 45, 120, 0.03);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            pointer-events: none;
+            letter-spacing: 5px;
+        }
+
+        .rr-eyebrow {
+            font-size: 0.85rem;
+            color: #333;
+            letter-spacing: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .rr-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            letter-spacing: 6px;
+            color: var(--pink);
+            text-shadow: 0 0 30px rgba(255, 45, 120, 0.5);
+            margin-bottom: 0.5rem;
+            animation: flickerPink 3s infinite;
+        }
+
+        @keyframes flickerPink {
+
+            0%,
+            95%,
+            100% {
+                opacity: 1
+            }
+
+            96% {
+                opacity: 0.3
+            }
+
+            97% {
+                opacity: 1
+            }
+
+            98% {
+                opacity: 0.5
+            }
+        }
+
+        .rr-sub {
+            font-size: 1rem;
+            color: #333;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+        }
+
+        .rr-warnings {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .rr-warn {
+            background: #0a0000;
+            border: 1px solid #2a0000;
+            color: #440000;
+            font-size: 0.8rem;
+            padding: 6px 14px;
+            letter-spacing: 2px;
+        }
+
+        .rr-btn {
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: white;
+            border: none;
+            padding: 1.5rem 5rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 0 40px rgba(255, 45, 120, 0.4);
+            animation: rrPulse 2s infinite;
+        }
+
+        @keyframes rrPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 40px rgba(255, 45, 120, 0.4)
+            }
+
+            50% {
+                box-shadow: 0 0 80px rgba(255, 45, 120, 0.8), 0 0 120px rgba(191, 0, 255, 0.3)
+            }
+        }
+
+        .rr-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .rr-disclaimer {
+            font-size: 0.75rem;
+            color: #1a1a1a;
+            letter-spacing: 2px;
+            margin-top: 1.5rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000;
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #222;
+            letter-spacing: 2px;
+        }
+
+        footer span {
+            color: var(--green);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 8000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--card);
+            border: 2px solid var(--pink);
+            padding: 2.5rem;
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(255, 45, 120, 0.3);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.4) rotate(-8deg)
+            }
+
+            to {
+                transform: scale(1) rotate(0)
+            }
+        }
+
+        .modal-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 4px;
+            color: var(--yellow);
+            margin-bottom: 0.8rem;
+        }
+
+        .modal-text {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.8;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            white-space: pre-line;
+        }
+
+        .modal-close {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            background: var(--purple);
+        }
+
+        /* RICKROLL OVERLAY */
+        .rr-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 10000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rr-overlay.open {
+            display: flex;
+        }
+
+        .rr-loading {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .rr-load-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            letter-spacing: 6px;
+            color: var(--pink);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px var(--pink);
+        }
+
+        .rr-load-bar {
+            width: 400px;
+            max-width: 90vw;
+            height: 6px;
+            background: #111;
+            border: 1px solid #222;
+            margin: 1rem auto;
+            overflow: hidden;
+        }
+
+        .rr-load-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            transition: width 0.1s;
+            box-shadow: 0 0 10px var(--pink);
+        }
+
+        .rr-load-text {
+            font-size: 1rem;
+            color: #333;
+            letter-spacing: 3px;
+            margin-top: 0.5rem;
+        }
+
+        .rr-iframe-wrap {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .rr-iframe-wrap.show {
+            display: flex;
+        }
+
+        .rr-iframe-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--pink);
+            letter-spacing: 5px;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px var(--pink);
+            animation: glitch 2s infinite;
+        }
+
+        .rr-iframe-wrap iframe {
+            width: min(800px, 90vw);
+            height: min(450px, 50vh);
+            border: 3px solid var(--pink);
+            box-shadow: 0 0 60px rgba(255, 45, 120, 0.5);
+        }
+
+        .rr-close-hint {
+            font-size: 0.8rem;
+            color: #222;
+            letter-spacing: 3px;
+            margin-top: 1rem;
+        }
+
+        .rr-close-btn {
+            display: none;
+            margin-top: 1.5rem;
+            background: var(--green);
+            color: #000;
+            border: none;
+            padding: 10px 30px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+        }
+
+        .rr-close-btn.show {
+            display: block;
+        }
+
+        /* CONFETTI */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            border-radius: 2px;
+            animation: confettiFall linear forwards;
+            z-index: 99999;
+            pointer-events: none;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes bodyShake {
+
+            0%,
+            100% {
+                transform: translate(0)
+            }
+
+            20% {
+                transform: translate(-4px, 4px)
+            }
+
+            40% {
+                transform: translate(4px, -4px)
+            }
+
+            60% {
+                transform: translate(-4px, -4px)
+            }
+
+            80% {
+                transform: translate(4px, 4px)
+            }
+        }
+
+        @media(max-width:900px) {
+            .main-wrap {
+                grid-template-columns: 1fr
+            }
+
+            .pov-grid {
+                grid-template-columns: 1fr
+            }
+
+            .tax-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:600px) {
+            .tax-grid {
+                grid-template-columns: 1fr
+            }
+
+            .hero-title {
+                font-size: 3.5rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap">
+        <div class="ticker-tag">🚨 BREAKING</div>
+        <div class="ticker-inner">
+            <span>😭 ITR filing deadline kal hai — "kal kar lenge" gang ki meeting cancelled</span>
+            <span>📱 POV: You just liked your ex's 2019 Instagram post while filing taxes</span>
+            <span>☕ ALERT: Office chai machine bandi hai — productivity 0%</span>
+            <span>💸 "80C mein save karo" bola tha CA ne — abhi notice aaya</span>
+            <span>🖨️ Printer ne phir se strike ki — 5th printer this year</span>
+            <span>📊 94% of Indians find out about deductions after the deadline</span>
+            <span>😤 Rasode mein kaun tha? Tax notice tha 💀</span>
+            <span>📲 Reels dekh ke 3am hua — ITR file karna tha</span>
+            <span>🧾 GST portal crashed — "technical issue" since 2017</span>
+            <span>🔥 "Per my last email" — sent by nobody, understood by nobody</span>
+            <span>😭 ITR filing deadline kal hai — "kal kar lenge" gang ki meeting cancelled</span>
+            <span>📱 POV: You just liked your ex's 2019 Instagram post while filing taxes</span>
+            <span>☕ ALERT: Office chai machine bandi hai — productivity 0%</span>
+            <span>💸 "80C mein save karo" bola tha CA ne — abhi notice aaya</span>
+            <span>🖨️ Printer ne phir se strike ki — 5th printer this year</span>
+            <span>📊 94% of Indians find out about deductions after the deadline</span>
+            <span>😤 Rasode mein kaun tha? Tax notice tha 💀</span>
+            <span>📲 Reels dekh ke 3am hua — ITR file karna tha</span>
+            <span>🧾 GST portal crashed — "technical issue" since 2017</span>
+            <span>🔥 "Per my last email" — sent by nobody, understood by nobody</span>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-area">
+            <span class="spinning-logo">🌀</span>
+            <div class="logo-text">
+                <h1>DEPARTMENT OF CHAOS</h1>
+                <div class="sub">MINISTRY OF ABSOLUTE ANARTH · BHARAT SARKAR (UNOFFICIALLY)</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="tagline-rotate" id="taglineEl">Jugaad se chalega — always</div>
+            <div class="live-badge">🔴 LIVE · CHAOS ONGOING</div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="float-bg" style="left:5%;animation-duration:12s;animation-delay:0s">💸</div>
+        <div class="float-bg" style="left:15%;animation-duration:18s;animation-delay:3s">😭</div>
+        <div class="float-bg" style="left:28%;animation-duration:14s;animation-delay:6s">🧾</div>
+        <div class="float-bg" style="left:42%;animation-duration:20s;animation-delay:1s">☕</div>
+        <div class="float-bg" style="left:57%;animation-duration:16s;animation-delay:4s">📱</div>
+        <div class="float-bg" style="left:70%;animation-duration:11s;animation-delay:2s">🔥</div>
+        <div class="float-bg" style="left:82%;animation-duration:17s;animation-delay:7s">😤</div>
+        <div class="float-bg" style="left:92%;animation-duration:13s;animation-delay:5s">💀</div>
+
+        <div class="hero-eye">⚡ OFFICIALLY UNOFFICIAL · EST. KAB BHI · GST NO: 404NOTFOUND ⚡</div>
+        <div class="hero-title" id="heroTitle">ANARCHY</div>
+        <div class="hero-hindi" id="heroHindi">अराजकता मंत्रालय में आपका स्वागत है</div>
+        <p class="hero-sub">Where jugaad meets Instagram POVs, tax deadlines die, and chai fuels the revolution.<br>Kal
+            kar lenge — official motto since forever. 🇮🇳</p>
+        <div class="btn-row">
+            <button class="btn-main btn-green" onclick="initiateChaos()">⚡ INITIATE CHAOS</button>
+            <button class="btn-main btn-pink" onclick="showPovModal()">📱 POV: FILE ITR</button>
+            <button class="btn-main btn-yellow"
+                onclick="document.getElementById('quizSection').scrollIntoView({behavior:'smooth'})">🧠 DESI
+                QUIZ</button>
+        </div>
+        <p class="hero-disclaimer">⚠️ Side effects: confusion, chai dependency, and existential dread about Form 16</p>
+    </section>
+
+    <!-- CHAOS METER -->
+    <div class="meter-section">
+        <div class="meter-label">📊 REAL-TIME NATIONAL CHAOS INDEX</div>
+        <div class="meter-track">
+            <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <div class="meter-status" id="meterStatus">[ CLICK ANYWHERE — CHAOS BADHAO ]</div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-strip">
+        <div class="stat">
+            <div class="stat-num" id="s1">0</div>
+            <div class="stat-label">CHAOS CLICKS</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">UNREAD EMAILS</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">94%</div>
+            <div class="stat-label">MISS TAX DEADLINE</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num" id="s2">0</div>
+            <div class="stat-label">CHAI BREAKS</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">404</div>
+            <div class="stat-label">PLANS FOUND</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num" id="s3">0</div>
+            <div class="stat-label">FORMS FILED</div>
+        </div>
+    </div>
+
+    <!-- MAIN WRAP -->
+    <div class="main-wrap">
+        <div>
+
+            <!-- POV CARDS -->
+            <div class="sec-title" style="color:var(--pink)">📱 POV REELS — PAINFULLY RELATABLE</div>
+            <div class="pov-grid">
+
+                <div class="pov-card"
+                    onclick="showModal('😭','ITR FILING ARC','You on Jan 1: Is baar early file karenge\n\nYou on March 31, 11:58 PM: BHAI ITR KAISE HOTA HAI\n\nCA: Maine bola tha.\n\nYou: Haan bhai haan 💀\n\nPenalty: ₹5,000\nVibes: ruined\nContent: acquired')">
+                    <div class="pov-header">🎬 POV REEL · TAX SZEASON</div>
+                    <div class="pov-img">😭</div>
+                    <div class="pov-body">
+                        <div class="pov-title">POV: ITR DEADLINE IS TODAY</div>
+                        <div class="pov-desc">You found out via Instagram story. Been watching reels about it for 3
+                            days. Still not filed.</div>
+                        <div class="pov-tags"><span class="pov-tag">#KalKarLenge</span><span
+                                class="pov-tag">#Jugaad</span><span class="pov-tag">#ITR</span></div>
+                    </div>
+                </div>
+
+                <div class="pov-card"
+                    onclick="showModal('☕','CHAI EMERGENCY PROTOCOL','The office chai machine is down.\n\nThis is not a drill.\n\nProductivity: 0%\n3 meetings: canceled\n2 people: went home\n1 person: openly crying\n\nIT: restart karo\nRestart: kuch nahi kiya\n\nThis is fine. ☕')">
+                    <div class="pov-header">🎬 POV REEL · OFFICE LIFE</div>
+                    <div class="pov-img">☕</div>
+                    <div class="pov-body">
+                        <div class="pov-title">POV: CHAI MACHINE BANDI HAI</div>
+                        <div class="pov-desc">3 meetings canceled. 2 people went home. The IT guy is now a grief
+                            counselor. Classic Monday.</div>
+                        <div class="pov-tags"><span class="pov-tag">#ChaiPeCharcha</span><span
+                                class="pov-tag">#OfficeLife</span><span class="pov-tag">#Help</span></div>
+                    </div>
+                </div>
+
+                <div class="pov-card"
+                    onclick="showModal('📊','80C SPEEDRUN ANY%','Jan 1: Sab kuch save karenge 💪\nFeb: Haan bhai plan chal raha hai\nMarch 31, 11:55 PM: frantically buying random ELSS\nCA: Maine bola tha\nYou: Haan bhai haan\n\nFinal score: ₹500 saved, ₹3,000 in stress meds')">
+                    <div class="pov-header">🎬 POV REEL · FINANCE BRO</div>
+                    <div class="pov-img">💸</div>
+                    <div class="pov-body">
+                        <div class="pov-title">POV: 80C SAVE KARNA BHOOL GAYA</div>
+                        <div class="pov-desc">March 31st. 11:58 PM. Buying insurance you don't need for tax benefits you
+                            won't get.</div>
+                        <div class="pov-tags"><span class="pov-tag">#80C</span><span
+                                class="pov-tag">#FinanceBro</span><span class="pov-tag">#TaxSzn</span></div>
+                    </div>
+                </div>
+
+                <div class="pov-card"
+                    onclick="showModal('🖨️','PRINTER SENTIENCE REPORT','The office printer has achieved sentience.\n\nIt refuses to print on Mondays.\nIt printed someone\'s Whatsapp backup instead of the report.\nIT says it\'s fine.\n\nIt is NOT fine.\n\n🖨️: I am the chaos now.')">
+                    <div class="pov-header">🎬 POV REEL · TECH ISSUES</div>
+                    <div class="pov-img">🖨️</div>
+                    <div class="pov-body">
+                        <div class="pov-title">POV: PRINTER IS DOING THAT THING</div>
+                        <div class="pov-desc">Sent the file 3 times. It printed 47 blank pages and someone's Ola receipt
+                            from 2021.</div>
+                        <div class="pov-tags"><span class="pov-tag">#PrinterGang</span><span
+                                class="pov-tag">#Jugaad</span><span class="pov-tag">#WhyGod</span></div>
+                    </div>
+                </div>
+
+                <div class="pov-card"
+                    onclick="showModal('📲','INSTAGRAM INVESTING ARC','Influencer at 2am: Invest in yourself 📈\nYou: *buys ₹15,000 course*\nCourse: 3 videos, 1 PDF, abandoned\nCA: Yeh taxable income hai\nYou: 😐\n\n\"
+                    Grind never stops\" — posted to story\nLikes: 847\nActual grind: 0')">
+                    <div class="pov-header">🎬 POV REEL · HUSTLE CULTURE</div>
+                    <div class="pov-img">📲</div>
+                    <div class="pov-body">
+                        <div class="pov-title">POV: INSTAGRAM FINANCE INFLUENCER</div>
+                        <div class="pov-desc">"Invest in yourself bro 📈" You spent ₹40k on courses. Zero ROI. Fire
+                            content though.</div>
+                        <div class="pov-tags"><span class="pov-tag">#HustleLife</span><span
+                                class="pov-tag">#FinFluencer</span><span class="pov-tag">#Broke</span></div>
+                    </div>
+                </div>
+
+                <div class="pov-card"
+                    onclick="showModal('😤','RASODE MEIN KAUN THA?','Rasode mein kaun tha?\n\nTax notice tha.\nGST portal tha.\nPenalty tha.\nDeadline tha.\n\nSab tha — bas solution nahi tha.\n\nRasode mein:\n❌ Competence\n❌ Plan\n✅ Pure chaos\n✅ Jugaad\n✅ Chai (sometimes)')">
+                    <div class="pov-header">🎬 POV REEL · VIRAL MOMENT</div>
+                    <div class="pov-img">😤</div>
+                    <div class="pov-body">
+                        <div class="pov-title">RASODE MEIN KAUN THA? 💀</div>
+                        <div class="pov-desc">Rasode mein kaun tha? Tax notice tha. GST portal tha. Sab tha — bas
+                            solution nahi tha.</div>
+                        <div class="pov-tags"><span class="pov-tag">#RasodeMein</span><span
+                                class="pov-tag">#Viral</span><span class="pov-tag">#Iconic</span></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TAX STATS -->
+            <div class="sec-title" style="color:var(--green)">💸 PAINFULLY ACCURATE INDIAN TAX STATS</div>
+            <div class="tax-grid">
+                <div class="tax-card"
+                    onclick="showModal('😭','ONLY 1.5%','Only 1.5% of India pays income tax.\n\nThe other 98.5% are either:\n- In the informal economy\n- Spiritually exempt\n- Blissfully unaware\n- Or just really good at jugaad')">
+                    <div class="tax-emoji">😭</div>
+                    <div class="tax-stat">1.5%</div>
+                    <div class="tax-label">INDIANS WHO ACTUALLY PAY INCOME TAX</div>
+                    <div class="tax-meme">"Apna number nahi aayega" — everyone</div>
+                </div>
+                <div class="tax-card"
+                    onclick="showModal('📱','REEL TIME vs TAX TIME','Average Indian: 3.5 hrs/day on Instagram\n\nTime spent on tax planning: 0 minutes\n\nUntil March 31st hits.\n\nThen it\'s: 14 hours of panic in one night.')">
+                    <div class="tax-emoji">📱</div>
+                    <div class="tax-stat">3.5 HRS</div>
+                    <div class="tax-label">DAILY REELS vs 0 MIN TAX PLANNING</div>
+                    <div class="tax-meme">"Ek aur reel" — every March night</div>
+                </div>
+                <div class="tax-card"
+                    onclick="showModal('🔥','GST PORTAL CRASH RATE','GST portal has crashed on every single filing deadline since launch.\n\nThis is not a bug.\nThis is a tradition.\nThis is India.\n\n\"
+                    Technical issue\" — permanent status')">
+                    <div class="tax-emoji">🔥</div>
+                    <div class="tax-stat">100%</div>
+                    <div class="tax-label">CHANCE GST PORTAL CRASHES ON DEADLINE</div>
+                    <div class="tax-meme">"Technical error" — eternal message</div>
+                </div>
+                <div class="tax-card"
+                    onclick="showModal('📋','FORM COUNT','Simple salary ITR requires:\n- Form 16\n- Form 26AS\n- AIS\n- TIS\n- Bank statements\n- Investment proofs\n- CA\'s blessing\n- 3 prayers\n\nNone available on time.')">
+                    <div class="tax-emoji">📋</div>
+                    <div class="tax-stat">12+</div>
+                    <div class="tax-label">FORMS NEEDED FOR ONE SIMPLE ITR</div>
+                    <div class="tax-meme">"Form 16 kahan hai?" — eternal</div>
+                </div>
+                <div class="tax-card"
+                    onclick="showModal('☕','CHAI INDEX','Remove one chai break from an Indian office and watch:\n\n- 3 fights erupt\n- 1 resignation submitted\n- 2 ACs turned off in protest\n- Entire sprint derailed\n\nChai = infrastructure.')">
+                    <div class="tax-emoji">☕</div>
+                    <div class="tax-stat">4X</div>
+                    <div class="tax-label">CHAI BREAKS = ACTUAL PRODUCTIVITY METRIC</div>
+                    <div class="tax-meme">"Chai pe baat karte hain" — always</div>
+                </div>
+                <div class="tax-card"
+                    onclick="showModal('😤','80C BEFORE JANUARY','Total 80C investments made before January:\n\n₹0\n\nTotal 80C investments made on March 31st:\n\n∞ (in panic)\n\nTotal money actually saved:\n\nalso ₹0 after agent commission')">
+                    <div class="tax-emoji">😤</div>
+                    <div class="tax-stat">₹0</div>
+                    <div class="tax-label">80C SAVINGS BEFORE JANUARY EVERY YEAR</div>
+                    <div class="tax-meme">"Abhi time hai" — said in April</div>
+                </div>
+            </div>
+
+            <!-- KAL KAR LENGE GUIDE -->
+            <div class="sec-title" style="color:var(--yellow)">🔧 OFFICIAL KAL KAR LENGE GUIDE — 5 STEPS</div>
+            <div class="jugaad-list">
+                <div class="jugaad-item"
+                    onclick="showModal('📅','STEP 1: DENIAL','Deadline is 3 months away.\n\nYou: Baad mein kar lenge.\n\nYou open Instagram.\nYou watch 47 productivity reels.\nYou feel very productive.\n\nYou have done nothing.')">
+                    <div class="jugaad-num">01</div>
+                    <div>
+                        <div class="jugaad-title">THE DENIAL PHASE</div>
+                        <div class="jugaad-desc">Deadline is 3 months away. "Baad mein kar lenge." Open Instagram. Watch
+                            productivity reels ironically. Feel productive.</div>
+                    </div>
+                    <div class="jugaad-badge">PHASE 1</div>
+                </div>
+                <div class="jugaad-item"
+                    onclick="showModal('😤','STEP 2: OVERCONFIDENCE','You open Excel.\nYou make a colour-coded spreadsheet.\nYou name it: FINAL_v4_USE_THIS_ONE.xlsx\n\nYou open it once.\nYou close it.\nYou never open it again.\n\nThe file still exists. Haunting you.')">
+                    <div class="jugaad-num">02</div>
+                    <div>
+                        <div class="jugaad-title">OVERCONFIDENCE SPREADSHEET ERA</div>
+                        <div class="jugaad-desc">Make a color-coded Excel. Name it "FINAL_v3_USE_THIS.xlsx". Open once.
+                            Never open again. Rinse repeat.</div>
+                    </div>
+                    <div class="jugaad-badge">PEAK JUGAAD</div>
+                </div>
+                <div class="jugaad-item"
+                    onclick="showModal('📱','STEP 3: INSTAGRAM RESEARCH','Spend 4 hours watching finance reels.\n\nLearn: nothing actionable\nShare to story: 3 reels with \"
+                    same 💀\"\nActual progress: 0%\n\nBut you feel VERY informed now.')">
+                    <div class="jugaad-num">03</div>
+                    <div>
+                        <div class="jugaad-title">THE INSTAGRAM "RESEARCH" PHASE</div>
+                        <div class="jugaad-desc">Watch 4 hours of finance reels. Share to story saying "same 💀". Learn
+                            nothing. Feel weirdly prepared.</div>
+                    </div>
+                    <div class="jugaad-badge">VERY RELATABLE</div>
+                </div>
+                <div class="jugaad-item"
+                    onclick="showModal('😭','STEP 4: DEADLINE PANIC','11 PM. Deadline at midnight.\n\nCA: not picking up\nGST portal: crashed\nYou: calling mom\nMom: calling CA\nCA: now picking up (for mom)\n\nThis is Indian jugaad working exactly as designed.')">
+                    <div class="jugaad-num">04</div>
+                    <div>
+                        <div class="jugaad-title">DEADLINE DAY ABSOLUTE PANIC</div>
+                        <div class="jugaad-desc">11 PM. Deadline midnight. CA not picking up. GST portal crashed. You
+                            call mom. She calls CA. CA picks up for mom.</div>
+                    </div>
+                    <div class="jugaad-badge">🔥 CRITICAL</div>
+                </div>
+                <div class="jugaad-item"
+                    onclick="showModal('🙏','STEP 5: JUGAAD COMPLETE','Somehow it got filed.\n\nYou don\'t know how.\nCA handled it.\nMom helped.\nYou paid a small fine.\nAll is well.\n\nYou post: \"
+                    Grind never stops 💪🏽\"\nLikes: 847\nYour chaos: eternal')">
+                    <div class="jugaad-num">05</div>
+                    <div>
+                        <div class="jugaad-title">SOMEHOW IT WORKS OUT (ALWAYS)</div>
+                        <div class="jugaad-desc">Filed at 11:58 PM with a penalty. CA handled it. You post "Grind never
+                            stops 💪🏽" — 847 likes. Classic arc.</div>
+                    </div>
+                    <div class="jugaad-badge">✅ JUGAAD WIN</div>
+                </div>
+            </div>
+
+        </div><!-- end main col -->
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+
+            <div class="gif-panel">
+                <div class="gif-panel-title">📱 REEL OF THE HOUR</div>
+                <div class="gif-frame" style="background:radial-gradient(ellipse, #1a0010, #000)"
+                    onclick="showModal('😭','CA NE BOLA THA','[Every year, same story]\n\nCA: Invest karo\nYou: Haan bhai\nCA: 80C bharo\nYou: Haan bhai\nCA: ITR file karo\nYou: Haan bhai\n\n[March 31, 11:59 PM]\n\nCA: Maine bola tha.\nYou: 💀')">
+                    <span style="font-size:5rem">😭</span>
+                    <span
+                        style="font-family:'Bebas Neue',sans-serif;font-size:0.8rem;color:#ff2d78;letter-spacing:3px">TAP
+                        FOR REEL</span>
+                    <div class="gif-overlay">▶ PLAY POV</div>
+                </div>
+                <div class="gif-caption">POV: Tax notice aaya.<br><span>"CA ne bola tha" — every CA, always</span></div>
+            </div>
+
+            <div class="gif-panel">
+                <div class="gif-panel-title">☕ LIVE CHAI STATUS CAM</div>
+                <div class="gif-frame" style="background:radial-gradient(ellipse, #1a0d00, #000)"
+                    onclick="showModal('☕','CHAI EMERGENCY LEVEL: RED','Status: BANDI HAI\n\nTime down: 47 minutes\nCasualties: 3 employees\nMeetings canceled: 2\nSprints derailed: 1\nIT solution: restart karo\nResult: kuch nahi hua\n\nETA for fix: kal shayad')">
+                    <span style="font-size:5rem">☕</span>
+                    <span
+                        style="font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#ff6b00;letter-spacing:3px;animation:blink 0.5s infinite">BANDI
+                        HAI 💀</span>
+                    <div class="gif-overlay">☕ TAP — STATUS UPDATE</div>
+                </div>
+                <div class="gif-caption">Status: <span>CRITICAL</span><br>Casualties: 3 employees, all deadlines</div>
+            </div>
+
+            <div class="gif-panel">
+                <div class="gif-panel-title">📊 INSTAGRAM FINANCE BRO CAM</div>
+                <div class="gif-frame" style="background:radial-gradient(ellipse, #001a10, #000)"
+                    onclick="showModal('📲','FINANCE BRO STARTER PACK','✅ Posts at 2am about passive income\n✅ Net worth: negative\n✅ Has 4 unfinished courses\n✅ Uses words like \"
+                    portfolio\" and \"diversify\"\n✅ Actually just watches Reels about it\n✅ Shares every finance reel
+                    with \"same 💀\"\n✅ Has not filed ITR since 2022')">
+                    <span style="font-size:5rem">📲</span>
+                    <span
+                        style="font-family:'Bebas Neue',sans-serif;font-size:0.8rem;color:#00ff88;letter-spacing:2px">PASSIVE
+                        INCOME LOADING...</span>
+                    <div class="gif-overlay">📱 TAP — FULL STORY</div>
+                </div>
+                <div class="gif-caption">Hustle bro. <span>Zero actual hustle.</span> Maximum content.</div>
+            </div>
+
+            <!-- INCIDENT LOG -->
+            <div class="incident-box">
+                <div class="incident-head">
+                    <div class="incident-dot"></div>LIVE INCIDENT LOG
+                </div>
+                <ul class="incident-list" id="incidentLog">
+                    <li><span class="inc-time">09:01</span>Reply-all to company newsletter. Again.</li>
+                    <li><span class="inc-time">09:47</span>ITR portal crashed. Still. Always.</li>
+                    <li><span class="inc-time">10:30</span>Meeting to plan the previous meeting</li>
+                    <li><span class="inc-time">11:15</span>Chai machine down. 3 casualties.</li>
+                    <li><span class="inc-time">12:00</span>Lunch debate: unresolved since 11:30</li>
+                    <li><span class="inc-time">14:22</span>Printer: 40 blank pages. Shrugged.</li>
+                </ul>
+            </div>
+
+            <!-- CLOCK -->
+            <div class="clock-box">
+                <div class="clock-sub-label">⏱ SINCE LAST INCIDENT</div>
+                <div class="clock-big" id="incidentClock">00:00:00</div>
+                <div class="clock-note">RESETS EVERY 30s (very optimistic)</div>
+                <br>
+                <div class="clock-sub-label">🕐 CURRENT TIME (PROBABLY)</div>
+                <div class="clock-big" id="realClock">--:--:--</div>
+                <div class="clock-note">NOT OUR PROBLEM IF WRONG IST</div>
+            </div>
+
+        </div><!-- end sidebar -->
+    </div><!-- end main-wrap -->
+
+    <!-- QUIZ -->
+    <div class="quiz-section" id="quizSection">
+        <div class="quiz-inner">
+            <div class="quiz-title">🧠 DESI CHAOS QUIZ</div>
+            <p class="quiz-sub">Test your Indian internet culture IQ · 5 questions · No prizes (department is broke)</p>
+
+            <div class="quiz-q">
+                <div class="quiz-q-text">Q1. It's March 31st, 11:45 PM. ITR nahi bhari. What do you do?</div>
+                <div class="quiz-options">
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q1')">File calmly — I planned ahead
+                        😌</button>
+                    <button class="quiz-opt" onclick="answer(this,'correct','q1')">Panic, call CA, call mom, pray
+                        simultaneously 😭</button>
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q1')">What is ITR? 🤔</button>
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q1')">Post a productivity reel instead
+                        📱</button>
+                </div>
+                <div class="quiz-result" id="rq1"></div>
+            </div>
+
+            <div class="quiz-q">
+                <div class="quiz-q-text">Q2. "Kal kar lenge" was said Monday. Today is?</div>
+                <div class="quiz-options">
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q2')">Tuesday — early bird 🐦</button>
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q2')">Wednesday — okay 👍</button>
+                    <button class="quiz-opt" onclick="answer(this,'correct','q2')">3 weeks later and still undone
+                        💀</button>
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q2')">Never — got delegated 😇</button>
+                </div>
+                <div class="quiz-result" id="rq2"></div>
+            </div>
+
+            <div class="quiz-q">
+                <div class="quiz-q-text">Q3. GST portal crashes on deadline day because:</div>
+                <div class="quiz-options">
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q3')">Server capacity issues 🖥️</button>
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q3')">Cyber attack 🔐</button>
+                    <button class="quiz-opt" onclick="answer(this,'correct','q3')">It's a tradition at this point
+                        🙏</button>
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q3')">Too many people filing on time
+                        😂</button>
+                </div>
+                <div class="quiz-result" id="rq3"></div>
+            </div>
+
+            <div class="quiz-q">
+                <div class="quiz-q-text">Q4. "Rasode mein kaun tha?" in tax context means:</div>
+                <div class="quiz-options">
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q4')">Who cooked the books? 👨‍🍳</button>
+                    <button class="quiz-opt" onclick="answer(this,'correct','q4')">Koi bhi nahi tha — sab kal ke liye
+                        gaya tha 💀</button>
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q4')">The CA was in the kitchen 🍳</button>
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q4')">Just a cooking show reference
+                        🍲</button>
+                </div>
+                <div class="quiz-result" id="rq4"></div>
+            </div>
+
+            <div class="quiz-q">
+                <div class="quiz-q-text">Q5. Best jugaad for any problem is:</div>
+                <div class="quiz-options">
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q5')">Systematic planning 📋</button>
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q5')">Hire an expert 🧑‍💼</button>
+                    <button class="quiz-opt" onclick="answer(this,'wrong','q5')">Read the manual 📖</button>
+                    <button class="quiz-opt" onclick="answer(this,'correct','q5')">Switch off/on + chai break + kal
+                        dekhenge 🔄☕</button>
+                </div>
+                <div class="quiz-result" id="rq5"></div>
+            </div>
+
+            <div id="quizFinal"
+                style="text-align:center;margin-top:2rem;display:none;padding:2rem;background:var(--card);border:1px solid var(--border)">
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:4px;color:var(--green)"
+                    id="quizScore"></div>
+                <div style="font-size:1.1rem;color:#555;letter-spacing:2px;margin-top:0.5rem" id="quizMsg"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-section">
+        <div class="form-inner">
+            <div class="form-title">JOIN THE CHAOS</div>
+            <p class="form-sub">Form DOC-C-H-A-0-S · Revision ∞ · Bilkul Official Nahi Hai · GST included (not really)
+            </p>
+            <form onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label>FULL NAME (YA JO BHI BOLNA HAI)</label>
+                    <input type="text" placeholder="e.g. Ankit 'Kal Kar Lenge' Sharma" required>
+                </div>
+                <div class="form-group">
+                    <label>EMAIL (PADHA NAHI JAAYEGA, PROBABLY)</label>
+                    <input type="email" placeholder="jugaad@chaos.gov.in" required>
+                </div>
+                <div class="form-group">
+                    <label>YOUR ITR STATUS</label>
+                    <select>
+                        <option>Filed on time (liar)</option>
+                        <option>Filed with penalty (very relatable)</option>
+                        <option>Kya hota hai ITR?</option>
+                        <option>CA handles everything (rich kid energy)</option>
+                        <option>Kal kar lenge (it's March 30th)</option>
+                        <option>Filed via mom's contacts (ultimate jugaad)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>CHAOS LEVEL (1 = MILD, 10 = ABSOLUTE TANDAV)</label>
+                    <div class="slider-row">
+                        <input type="range" min="1" max="10" value="7" id="chaosSlider"
+                            oninput="document.getElementById('sliderVal').textContent=this.value">
+                        <div class="slider-val" id="sliderVal">7</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>DESCRIBE YOUR LAST JUGAAD</label>
+                    <textarea placeholder="Extra points for printer-related jugaad. Be honest." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>CHAI CUPS PER DAY (BE HONEST)</label>
+                    <select>
+                        <option>1-2 (barely human)</option>
+                        <option>3-4 (normal Indian)</option>
+                        <option>5-6 (dedicated)</option>
+                        <option>7+ (are you okay?)</option>
+                        <option>I lost count in 2019</option>
+                        <option>Chai IS my blood type</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">🌀 UNLEASH APPLICATION — PAISA HI PAISA HOGA 🌀</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- RICKROLL SECTION -->
+    <div class="rr-section">
+        <div class="rr-eyebrow">⚠️ MANDATORY GOVERNMENT DIRECTIVE · FORM RR-2024 · COMPULSORY ⚠️</div>
+        <div class="rr-title">PRESS THE BUTTON</div>
+        <p class="rr-sub">Yeh button press karna compulsory hai by law. Yeh ek official government requirement hai.
+            Trust us. We're the Department of Chaos.</p>
+        <div class="rr-warnings">
+            <div class="rr-warn">⚠ NOT RESPONSIBLE FOR CONSEQUENCES</div>
+            <div class="rr-warn">⚠ NO REFUNDS AVAILABLE</div>
+            <div class="rr-warn">⚠ DEFINITELY 100% SAFE</div>
+            <div class="rr-warn">⚠ IGNORE ALL WARNINGS</div>
+            <div class="rr-warn">⚠ PRESS IMMEDIATELY</div>
+        </div>
+        <button class="rr-btn" onclick="triggerRickRoll()">🎵 DO NOT PRESS THIS 🎵</button>
+        <p class="rr-disclaimer">By pressing this button you agree to Form DOC-TR-0LL-2024. Available in 47 languages,
+            none of which are helpful. GST applicable.</p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        © DEPARTMENT OF CHAOS · ALL RIGHTS RESERVED <span>(Kuch bhi reserved nahi hai)</span><br><br>
+        <span>ISO 4040: Certified in Managed Disorder</span> · GST No: 404NOTFOUND · PAN: CHAOS1234X<br>
+        Made with ☕ chai · 😭 existential dread · <span>pure jugaad</span> · and zero planning
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <div class="modal-emoji" id="mEmoji">🌀</div>
+            <div class="modal-title" id="mTitle">NOTICE</div>
+            <div class="modal-text" id="mText">...</div>
+            <button class="modal-close" onclick="closeModal()">THEEK HAI — BAND KARO</button>
+        </div>
+    </div>
+
+    <!-- RICKROLL OVERLAY -->
+    <div class="rr-overlay" id="rrOverlay">
+        <div class="rr-loading" id="rrLoading">
+            <div class="rr-load-title">PROCESSING...</div>
+            <div style="font-size:1rem;color:#333;letter-spacing:3px;margin-bottom:1rem">FORM DOC-TR-0LL-2024
+                VERIFICATION IN PROGRESS</div>
+            <div class="rr-load-bar">
+                <div class="rr-load-fill" id="rrFill"></div>
+            </div>
+            <div class="rr-load-text" id="rrLoadText">Connecting to government server...</div>
+        </div>
+        <div class="rr-iframe-wrap" id="rrWrap">
+            <div class="rr-iframe-title">🎵 NEVER GONNA GIVE YOU UP 🎵</div>
+            <iframe id="rrFrame" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            <div class="rr-close-hint" id="rrHint">🔒 Portal locked — government protocol (5 seconds)</div>
+            <button class="rr-close-btn" id="rrCloseBtn" onclick="closeRR()">🚪 ESCAPE (FINALLY)</button>
+        </div>
+    </div>
+
+    <script>
+        // STATE
+        let chaosLevel = 0, clicks = 0, chai = 0, forms = 0, incTimer = 0;
+        const quizDone = {};
+
+        // DATA
+        const taglines = [
+            "Jugaad se chalega — always",
+            "Kal kar lenge — official motto",
+            "404: Competence not found",
+            "Chai pe charcha, baaki sab baad mein",
+            "ITR? Kal kar lenge bhai",
+            "Running on vibes since independence",
+            "Rasode mein kaun tha? Chaos tha.",
+            "80C? March 31st jaake dekhenge",
+            "GST portal: technically always down",
+            "Printer bhi strike pe hai",
+            "Per my last email — sent to nobody",
+            "Est. whenever, closed usually",
+        ];
+
+        const heroTitles = ["ANARCHY", "JUGAAD", "CHAOS", "ANARTH", "TANDAV", "MAYHEM", "GANDA MESS", "JUGAAD 2.0"];
+        const heroHindis = [
+            "अराजकता मंत्रालय में आपका स्वागत है",
+            "जुगाड़ ही ज़िंदगी है भाई",
+            "कल कर लेंगे — हमेशा की तरह",
+            "चाय पे चर्चा, बाकी सब बाद में",
+            "GST पोर्टल अभी भी क्रैश है",
+            "ITR फाइल करना बाकी है",
+        ];
+
+        const meterStatuses = [
+            "[ CLICK ANYWHERE — CHAOS BADHAO ]",
+            "[ MILD CONFUSION — NORMAL HAI YAR ]",
+            "[ MODERATE JUGAAD IN PROGRESS ]",
+            "[ ELEVATED CHAOS — CHAI BREAK NEEDED ]",
+            "[ CRITICAL ANARTH — PRINTER ALSO DOWN ]",
+            "[ ABSOLUTE TANDAV — SAB CHHOD DO ]",
+            "[ MAXIMUM CHAOS — ITR DEADLINE MISSED + GST CRASHED ]"
+        ];
+
+        const incidents = [
+            "Someone replied-all to the company salary announcement",
+            "GST portal crashed for the 4th time today — per schedule",
+            "Printer printed entire WhatsApp backup instead of report",
+            "Meeting called to discuss agenda of previous meeting",
+            "CA stopped picking up — deadline in 2 hours",
+            "Office chai machine bandi — 3 casualties, 1 resignation threat",
+            "Someone sent 'per my last email' to entire department aggressively",
+            "Excel FINAL_v4_USE_THIS.xlsx corrupted — no backup",
+            "IT ticket marked 'resolved' — issue still happening",
+            "Zoom call: entire team on mute for 10 minutes, nobody noticed",
+            "'Let's circle back' said — meeting extended 1 hour",
+            "Someone liked 2015 Instagram photo — chaos ensued",
+            "Budget approved — budget already spent — classic",
+            "Deadline extended — nobody told the client — whoops",
+        ];
+
+        const rrLoadTexts = [
+            'Connecting to government server...',
+            'Server not found. Trying backup...',
+            'Backup also crashed. Jugaad mode enabled...',
+            'Loading Form DOC-TR-0LL-2024...',
+            'Verifying chaos credentials...',
+            'Almost there (yeh bhi crash ho raha tha)...',
+            'OVERRIDE SUCCESSFUL — AAO ENJOY KARO...',
+        ];
+
+        // TAGLINE ROTATION
+        setInterval(() => {
+            const el = document.getElementById('taglineEl');
+            el.style.opacity = '0';
+            setTimeout(() => { el.textContent = taglines[Math.floor(Math.random() * taglines.length)]; el.style.opacity = '1'; }, 300);
+        }, 3000);
+
+        // HERO ROTATION
+        setInterval(() => {
+            document.getElementById('heroTitle').textContent = heroTitles[Math.floor(Math.random() * heroTitles.length)];
+            document.getElementById('heroHindi').textContent = heroHindis[Math.floor(Math.random() * heroHindis.length)];
+        }, 2200);
+
+        // BODY CLICK → CHAOS
+        document.body.addEventListener('click', e => {
+            if (e.target.closest('.rr-overlay') || e.target.closest('.modal')) return;
+            clicks++;
+            document.getElementById('s1').textContent = clicks;
+            if (Math.random() < 0.06) { chai++; document.getElementById('s2').textContent = chai; }
+            chaosLevel = Math.min(100, chaosLevel + 1.5);
+            updateMeter();
+        });
+
+        function updateMeter() {
+            document.getElementById('meterFill').style.width = chaosLevel + '%';
+            const idx = Math.min(6, Math.floor(chaosLevel / 15));
+            document.getElementById('meterStatus').textContent = meterStatuses[idx];
+            if (chaosLevel >= 100) { chaosLevel = 15; addIncident(); confetti(80); shakeScreen(); }
+        }
+
+        function initiateChaos() {
+            chaosLevel = Math.min(100, chaosLevel + 30);
+            updateMeter();
+            confetti(60);
+            shakeScreen();
+            addIncident();
+        }
+
+        function shakeScreen() {
+            document.body.style.animation = 'none';
+            void document.body.offsetHeight;
+            document.body.style.animation = 'bodyShake 0.08s 6';
+            setTimeout(() => document.body.style.animation = '', 600);
+        }
+
+        function confetti(count) {
+            const colors = ['#ff2d78', '#ffe600', '#00ff88', '#00eeff', '#ff6b00', '#bf00ff', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const p = document.createElement('div');
+                    p.className = 'confetti-piece';
+                    const sz = Math.random() * 10 + 5;
+                    p.style.cssText = `left:${Math.random() * 100}vw;width:${sz}px;height:${sz}px;background:${colors[Math.floor(Math.random() * colors.length)]};animation-duration:${Math.random() * 2 + 1.5}s;border-radius:${Math.random() > 0.5 ? '50%' : '2px'};`;
+                    document.body.appendChild(p);
+                    setTimeout(() => p.remove(), 3600);
+                }, i * 15);
+            }
+        }
+
+        function addIncident() {
+            const list = document.getElementById('incidentLog');
+            const li = document.createElement('li');
+            const now = new Date();
+            const t = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            li.innerHTML = `<span class="inc-time">${t}</span>${incidents[Math.floor(Math.random() * incidents.length)]}`;
+            list.insertBefore(li, list.firstChild);
+            if (list.children.length > 8) list.lastChild.remove();
+            incTimer = 0;
+        }
+
+        // CLOCKS
+        setInterval(() => {
+            incTimer++;
+            if (incTimer >= 30) { incTimer = 0; addIncident(); }
+            const h = Math.floor(incTimer / 3600).toString().padStart(2, '0');
+            const m = Math.floor((incTimer % 3600) / 60).toString().padStart(2, '0');
+            const s = (incTimer % 60).toString().padStart(2, '0');
+            document.getElementById('incidentClock').textContent = `${h}:${m}:${s}`;
+            document.getElementById('realClock').textContent = new Date().toLocaleTimeString('en-IN');
+        }, 1000);
+
+        // CHAOS DECAY
+        setInterval(() => { chaosLevel = Math.max(0, chaosLevel - 0.5); updateMeter(); }, 3000);
+
+        // MODAL
+        function showModal(emoji, title, text) {
+            document.getElementById('mEmoji').textContent = emoji;
+            document.getElementById('mTitle').textContent = title;
+            document.getElementById('mText').textContent = text;
+            document.getElementById('modal').classList.add('open');
+        }
+        function closeModal() { document.getElementById('modal').classList.remove('open'); }
+        document.getElementById('modal').addEventListener('click', e => { if (e.target === document.getElementById('modal')) closeModal(); });
+
+        function showPovModal() {
+            showModal('😭', 'POV: ITR FILING ARC', 'You Jan 1: "Is baar early karenge 💪"\n\nYou Feb: "Haan bhai plan chal raha"\n\nYou March 31, 11:58 PM:\n"BHAI ITR KAISE HOTA HAI EXACTLY"\n\nCA: Maine bola tha.\nYou: Haan bhai haan 💀\n\nPenalty: ₹5,000\nSelf respect: gone\nContent: acquired\nInstagram story: posted');
+        }
+
+        // QUIZ
+        function answer(btn, type, qId) {
+            if (quizDone[qId]) return;
+            quizDone[qId] = type;
+            btn.closest('.quiz-options').querySelectorAll('.quiz-opt').forEach(o => o.disabled = true);
+            btn.classList.add(type);
+            const r = document.getElementById('r' + qId);
+            if (type === 'correct') {
+                r.textContent = '✅ Sahi jawab! Ekdum relatable.';
+                r.style.color = 'var(--green)';
+                confetti(15);
+            } else {
+                r.textContent = '❌ Galat! Yeh toh bohot optimistic tha bhai.';
+                r.style.color = 'var(--pink)';
+            }
+            if (Object.keys(quizDone).length === 5) {
+                const correct = Object.values(quizDone).filter(v => v === 'correct').length;
+                const f = document.getElementById('quizFinal');
+                f.style.display = 'block';
+                document.getElementById('quizScore').textContent = `SCORE: ${correct}/5`;
+                const msgs = ['Bhai thoda padh lo 💀', 'Thoda relatable hai 😅', 'Not bad, not good 😐', 'Ab toh expert ho 🔥', 'You ARE the chaos 👑'];
+                document.getElementById('quizMsg').textContent = msgs[correct];
+                if (correct >= 3) confetti(60);
+            }
+        }
+
+        // FORM
+        function submitForm(e) {
+            e.preventDefault();
+            forms++;
+            document.getElementById('s3').textContent = forms;
+            confetti(80);
+            showModal('🎉', 'APPLICATION RECEIVED', 'Aapka application mila.\n\nFile kiya.\nKho gaya.\nPhir mila.\nKho gaya phir se.\n\nHum contact karenge.\n(Nahi karenge.)\n\nWelcome to the Department of Chaos.\nChai milegi.\n(Nahi milegi — machine bandi hai.)');
+        }
+
+        // RICKROLL
+        function triggerRickRoll() {
+            document.getElementById('rrOverlay').classList.add('open');
+            const fill = document.getElementById('rrFill');
+            const loadText = document.getElementById('rrLoadText');
+            let progress = 0, txtIdx = 0;
+            const iv = setInterval(() => {
+                progress += Math.random() * 7 + 2;
+                if (progress > 100) progress = 100;
+                fill.style.width = progress + '%';
+                const ni = Math.min(Math.floor(progress / 15), rrLoadTexts.length - 1);
+                if (ni > txtIdx) { txtIdx = ni; loadText.textContent = rrLoadTexts[txtIdx]; }
+                if (progress >= 100) {
+                    clearInterval(iv);
+                    setTimeout(() => {
+                        document.getElementById('rrLoading').style.display = 'none';
+                        const wrap = document.getElementById('rrWrap');
+                        wrap.classList.add('show');
+                        document.getElementById('rrFrame').src = 'videoplayback.mp4';
+                        confetti(150);
+                        let cd = 5;
+                        const hint = document.getElementById('rrHint');
+                        const ct = setInterval(() => {
+                            cd--;
+                            hint.textContent = `🔒 Portal locked — ${cd}s remaining (government protocol)`;
+                            if (cd <= 0) {
+                                clearInterval(ct);
+                                hint.textContent = 'You survived. Congratulations. Sort of.';
+                                document.getElementById('rrCloseBtn').classList.add('show');
+                            }
+                        }, 1000);
+                    }, 500);
+                }
+            }, 80);
+        }
+
+        function closeRR() {
+            document.getElementById('rrOverlay').classList.remove('open');
+            document.getElementById('rrFrame').src = '';
+            document.getElementById('rrLoading').style.display = 'block';
+            document.getElementById('rrWrap').classList.remove('show');
+            document.getElementById('rrFill').style.width = '0%';
+            document.getElementById('rrLoadText').textContent = 'Connecting to government server...';
+            document.getElementById('rrCloseBtn').classList.remove('show');
+            document.getElementById('rrHint').textContent = '🔒 Portal locked — government protocol (5 seconds)';
+            confetti(40);
+            showModal('🎵', 'RICK ROLLED — OFFICIALLY', 'Congratulations.\n\nAapko officially Rick Roll kiya gaya hai by the Department of Chaos.\n\nYeh incident aapki file mein note kar diya gaya hai.\n\nForm RR-2024 aapke registered email pe bheja jaayega.\n\n(Bheja nahi jaayega.)\n\nWe are never gonna give you up.\n\n— Ministry of Absolute Anarth 🇮🇳');
+        }
+
+        // Inject keyframes
+        document.head.insertAdjacentHTML('beforeend', '<style>@keyframes bodyShake{0%,100%{transform:translate(0)}20%{transform:translate(-4px,4px)}40%{transform:translate(4px,-4px)}60%{transform:translate(-4px,-4px)}80%{transform:translate(4px,4px)}}</style>');
+    </script>
+</body>
+
+</html>
